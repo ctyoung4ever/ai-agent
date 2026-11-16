@@ -26,7 +26,13 @@ response = client.chat.completions.create(
         }
     ],
 )
-
+if response.usage is None:
+   raise RuntimeError(
+         f"Missing 'response' {response.usage!r}. "
+         "Please look at the response logs."
+     )
+print(f"Prompt tokens: {response.usage.prompt_tokens}")
+print(f"Response tokens: {response.usage.completion_tokens}")
 print(response.choices[0].message.content)
 
 
