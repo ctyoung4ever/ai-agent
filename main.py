@@ -19,7 +19,10 @@ def main():
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
     args = parser.parse_args()
-
+    messages = [
+    {"role": "user", "content": args.user_prompt},
+]
+    
     # where we are sending out prompt to
     client = OpenAI(
         base_url="https://openrouter.ai/api/v1",
@@ -28,14 +31,9 @@ def main():
 
     # grabbing the response
     response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt,
-            }
-        ],
-    )
+    model="openrouter/free",
+    messages=messages,
+)
 
     # runtime error
     if response.usage is None:
