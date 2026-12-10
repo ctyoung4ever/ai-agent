@@ -4,6 +4,8 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from prompts import system_prompt
+
 
 def main():
     load_dotenv()
@@ -21,8 +23,9 @@ def main():
     parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
     messages = [
-    {"role": "user", "content": args.user_prompt},
-]
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": args.user_prompt},
+    ]
     
     # where we are sending out prompt to
     client = OpenAI(
@@ -34,6 +37,7 @@ def main():
     response = client.chat.completions.create(
     model="openrouter/free",
     messages=messages,
+    temperature=0,
 )
 
     # runtime error
