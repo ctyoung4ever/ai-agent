@@ -18,6 +18,7 @@ def main():
     # define the parser variables that allow us to enter a prompt
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
     messages = [
     {"role": "user", "content": args.user_prompt},
@@ -40,8 +41,10 @@ def main():
         raise RuntimeError("Response did not include usage information")
 
     # print statements
-    print(f"Prompt tokens: {response.usage.prompt_tokens}")
-    print(f"Response tokens: {response.usage.completion_tokens}")
+    if args.verbose == True:
+        print(f"User prompt: {args.user_prompt}")
+        print(f"Prompt tokens: {response.usage.prompt_tokens}")
+        print(f"Response tokens: {response.usage.completion_tokens}")
     print(response.choices[0].message.content)
 
 
